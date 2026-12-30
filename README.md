@@ -5,7 +5,7 @@
 
 ![图片描述](Attachment/kuaijiejianshezhi.jpg)
 
-![图片描述](images/Image2.png)
+![图片描述](Attachment/Image2.png)
 
 ---
 # 二、数据管理
