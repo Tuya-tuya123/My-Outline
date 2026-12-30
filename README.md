@@ -3,7 +3,7 @@
 2. 添加大纲条目：默认Alt + A；
 3. 显示/隐藏悬浮按钮：默认Alt +Ｄ。
 
-![图片描述](Attachment/kuaijiejianshezhi.jpg)
+!(Attachment/kuaijiejianshezhi.jpg)
 
 ![图片描述](Attachment/Image2.png)
 
