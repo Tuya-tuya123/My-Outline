@@ -3,17 +3,17 @@
 2. 添加大纲条目：默认Alt + A；
 3. 显示/隐藏悬浮按钮：默认Alt +Ｄ。
 
-![图片描述](Attachment/快捷键设置.jpg)
+![快捷键设置1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/kuaijiejianshezhi.jpg)
 
-![图片描述](images/Image 2.png)
+![快捷键设置2](images/Image2.png)
 
 ---
 # 二、数据管理
 - 可导入/导出大纲数据备份。
 
-![图片描述](Attachment/数据管理.jpg)
+![数据管理1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/shujuguanli.jpg)
 
-![图片描述](Attachment/Image 2.png)
+![数据管理2](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/Image 2.png)
 
 ---
 # 三、使用说明
