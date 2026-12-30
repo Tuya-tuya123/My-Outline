@@ -5,7 +5,7 @@
 
 ![快捷键设置1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/kuaijiejianshezhi.jpg)
 
-![快捷键设置2](images/Image2.png)
+![快捷键设置2](https://raw.github.com/Tuya-tuya123/My-Outline/main//Image2.png)
 
 ---
 # 二、数据管理
@@ -13,7 +13,7 @@
 
 ![数据管理1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/shujuguanli.jpg)
 
-![数据管理2](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/Image 2.png)
+![数据管理2](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/Image2.png)
 
 ---
 # 三、使用说明
