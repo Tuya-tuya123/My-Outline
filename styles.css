@@ -1,0 +1,1195 @@
+/* Excalidraw Outline Plugin Styles */
+/* 严格继承原脚本样式 */
+
+/* 大纲面板 */
+#ex-outline-panel {
+  position: fixed;
+  z-index: calc(var(--layer-slides) - 4);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* 大纲条目与面板头部配色：默认（浅色模式）取值，深色模式在文件末尾统一覆盖 */
+  --ex-outline-item-bg-odd: #fff5f5;
+  --ex-outline-item-bg-even: #f5f8fa;
+  --ex-outline-item-bg-odd-hover: #ffe5e5;
+  --ex-outline-item-bg-even-hover: #e8f0f5;
+  --ex-outline-header-bg: rgba(0, 0, 0, 0.05);
+}
+
+/* 面板头部 */
+.ex-outline-panel-header {
+  padding: 7px 15px 5px 15px;
+  background-color: var(--ex-outline-header-bg);
+  border-bottom: 1px solid var(--background-modifier-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 面板标题 */
+.ex-outline-panel-title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-normal);
+}
+
+/* 面板关闭按钮 */
+.ex-outline-panel-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.ex-outline-panel-close:hover,
+.ex-outline-panel-close:active,
+.ex-outline-panel-close.touch-hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* 操作工具栏 */
+.ex-outline-toolbar {
+  display: none;
+}
+
+/* 工具栏按钮 */
+.ex-outline-toolbar-button {
+  padding: 6px 10px;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 搜索容器 */
+.ex-outline-search {
+  margin: 1px 10px 1px 10px;
+  width: calc(100% - 20px);
+}
+
+/* 搜索输入框 */
+.ex-outline-search input {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* 面板内容容器 */
+#outline-content-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+/* 大纲列表 */
+#ex-outline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 2px;
+  padding: 0;
+}
+
+/* 悬浮按钮容器 */
+#excalidraw-outline-floating-button {
+  position: fixed;
+  z-index: calc(var(--layer-slides) - 4);
+  width: 60px;
+  height: 60px;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 只过渡阴影，避免拖拽时 transform 被 0.3s 缓动拖慢 */
+  transition: box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+/* 拖拽过程中禁用所有过渡，保证实时跟随指针 */
+#excalidraw-outline-floating-button.ex-outline-dragging {
+  transition: none !important;
+}
+
+/* 悬浮按钮上半部分 */
+#excalidraw-outline-top-button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #007AFF;
+  color: var(--text-on-accent);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 悬浮按钮下半部分 */
+#excalidraw-outline-bottom-button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #87ffbd;
+  color: var(--text-normal);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 悬浮按钮上半部分悬停效果 */
+#excalidraw-outline-top-button:hover {
+  background-color: #0056b3;
+}
+
+/* 悬浮按钮下半部分悬停效果 */
+#excalidraw-outline-bottom-button:hover {
+  background-color: #5cff96;
+}
+
+/* 悬浮按钮悬停效果 */
+#excalidraw-outline-floating-button:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 悬浮按钮工具提示（自定义实现，兼容移动端触屏与蓝牙鼠标） */
+.ex-outline-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: calc(var(--layer-slides) + 1);
+  max-width: 240px;
+  padding: 6px 10px;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.ex-outline-tooltip.ex-outline-tooltip-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 悬浮拖拽按钮 */
+#excalidraw-outline-drag-button {
+  position: absolute;
+  z-index: calc(var(--layer-slides) - 3);
+  width: 30px;
+  height: 30px;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  transition: all 0.2s ease;
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 悬浮拖拽按钮悬停效果 */
+#excalidraw-outline-drag-button:hover {
+  background-color: var(--background-secondary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 悬浮拖拽按钮拖拽中效果 */
+#excalidraw-outline-drag-button:active {
+  cursor: grabbing;
+  background-color: var(--background-modifier-hover);
+}
+
+/* 面板头部 */
+#ex-outline-panel > div:first-child {
+  padding: 7px 15px 5px 15px;
+  background-color: var(--ex-outline-header-bg);
+  border-bottom: 1px solid var(--background-modifier-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+  margin-bottom: 2px;
+}
+
+/* 面板标题 */
+#ex-outline-panel > div:first-child > div > h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: 1px;
+  /* h1-h6 会被主题的标题字体覆盖，这里改为继承面板正文字体 */
+  font-family: inherit;
+}
+
+/* 当前文件显示 */
+.ex-outline-current-file {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* 面板头部内容容器 */
+.ex-outline-header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  max-width: calc(100% - 60px); /* 减去按钮的宽度和间距 */
+}
+
+/* 全局展开/折叠按钮 */
+.ex-outline-toggle-expand {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+  margin-left: auto;
+}
+
+.ex-outline-toggle-expand:hover,
+.ex-outline-toggle-expand:active,
+.ex-outline-toggle-expand.touch-hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* 关闭按钮 */
+#ex-outline-panel > div:first-child > .ex-outline-panel-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+#ex-outline-panel > div:first-child > .ex-outline-panel-close:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* 内容容器 */
+#outline-content-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 10px;
+}
+
+/* 滚动条样式 */
+#outline-content-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+#outline-content-container::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+  border-radius: 3px;
+}
+
+#outline-content-container::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+#outline-content-container::-webkit-scrollbar-thumb:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* 大纲列表 */
+#ex-outline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 大纲条目 */
+.ex-outline-item {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  height: 36px;
+}
+
+/* 奇数行背景色 */
+.ex-outline-item:nth-child(odd):not(.ex-outline-placeholder) {
+  background-color: var(--ex-outline-item-bg-odd);
+}
+
+/* 偶数行背景色 */
+.ex-outline-item:nth-child(even):not(.ex-outline-placeholder) {
+  background-color: var(--ex-outline-item-bg-even);
+}
+
+/* 占位符样式 */
+.ex-outline-placeholder {
+  background-color: transparent !important;
+  background: none !important;
+  opacity: 0 !important;
+}
+
+.ex-outline-item:nth-child(odd):not(.ex-outline-placeholder):hover {
+  background-color: var(--ex-outline-item-bg-odd-hover);
+  transform: translateX(2px);
+}
+
+.ex-outline-item:nth-child(even):not(.ex-outline-placeholder):hover {
+  background-color: var(--ex-outline-item-bg-even-hover);
+  transform: translateX(2px);
+}
+
+.ex-outline-placeholder:hover {
+  background-color: transparent !important;
+  background: none !important;
+  transform: none !important;
+}
+
+/* 层级缩进 */
+.ex-outline-item[data-level="1"] {
+  padding-left: 12px;
+}
+
+.ex-outline-item[data-level="2"] {
+  padding-left: 32px;
+}
+
+.ex-outline-item[data-level="3"] {
+  padding-left: 52px;
+}
+
+.ex-outline-item[data-level="4"] {
+  padding-left: 72px;
+}
+
+.ex-outline-item[data-level="5"] {
+  padding-left: 92px;
+}
+
+/* 嵌套竖线容器 */
+.ex-outline-vertical-lines-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 嵌套竖线 */
+.ex-outline-vertical-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* 各级别竖线颜色 */
+.ex-outline-vertical-line-level-1 {
+  background-color: #FF6B6B; /* 1级 - 红色 */
+  left: 16px; /* 调整位置，使其与缩进对齐 */
+}
+
+.ex-outline-vertical-line-level-2 {
+  background-color: #118AB2; /* 2级 - 蓝色 */
+  left: 36px; /* 调整位置，使其与缩进对齐 */
+}
+
+.ex-outline-vertical-line-level-3 {
+  background-color: #e8aa2e; /* 3级 - 橙色 */
+  left: 56px; /* 调整位置，使其与缩进对齐 */
+}
+
+.ex-outline-vertical-line-level-4 {
+  background-color: #06D6A0; /* 4级 - 绿色 */
+  left: 76px; /* 调整位置，使其与缩进对齐 */
+}
+
+.ex-outline-vertical-line-level-5 {
+  background-color: #00968a; /* 5级 - 青绿色 */
+  left: 96px; /* 调整位置，使其与缩进对齐 */
+}
+
+/* 展开/折叠按钮 */
+.ex-outline-expand-btn {
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  position: relative;
+  left: -12px;
+}
+
+.ex-outline-expand-btn:hover,
+.ex-outline-expand-btn:active,
+.ex-outline-expand-btn.touch-hover {
+  color: var(--text-normal);
+  transform: scale(1.1);
+  background-color: var(--background-modifier-hover);
+  border-radius: 2px;
+}
+
+.ex-outline-expand-btn::before {
+  content: "▶";
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.ex-outline-expand-btn.expanded::before {
+  transform: rotate(90deg);
+}
+
+/* 条目文本 */
+.ex-outline-item-text {
+  flex: 1;
+  font-size: 16px;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+  margin-left: -12px;
+}
+
+/* 调整大小控制柄样式 */
+.ex-outline-resize-handle {
+  position: absolute;
+  z-index: calc(var(--layer-slides) - 3);
+  background: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border-bottom-right-radius: 8px;
+  cursor: se-resize;
+}
+
+/* 右下角调整大小控制柄 */
+.ex-outline-resize-se {
+  bottom: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  cursor: se-resize;
+}
+
+/* 调整大小控制柄内的SVG样式 */
+.ex-outline-resize-handle svg {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+}
+
+/* 调整大小控制柄内的路径样式 */
+.ex-outline-resize-handle path {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* 条目元数据 */
+.ex-outline-item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 选中状态 */
+.ex-outline-item.selected {
+  background-color: var(--background-modifier-active);
+  border-left: 3px solid var(--interactive-accent);
+}
+
+/* 拖拽提示 */
+.ex-outline-item.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+  /* 拖拽中禁止位移变换，避免鼠标悬停的 translateX 造成条目左右跳动 */
+  transform: none !important;
+}
+
+/* 拖拽排序过程中禁用条目动画与过渡：
+   拖拽时条目会被反复移除/插入 DOM，入场动画会被重新播放、奇偶行底色也会随位置切换，
+   两者叠加会造成条目剧烈抖动，这里在拖拽期间统一关闭 */
+.ex-outline-list-dragging .ex-outline-item {
+  animation: none !important;
+  transition: none !important;
+  /* 条目在指针下方反复进出悬停态，禁用悬停位移以免互相挤压抖动 */
+  transform: none !important;
+}
+
+/* 拖拽目标提示 */
+.ex-outline-item.drag-target {
+  background-color: var(--background-modifier-success);
+  border: 1px dashed var(--interactive-accent);
+}
+
+
+
+/* 批量添加对话框 */
+.ex-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  z-index: calc(var(--layer-slides) - 2);
+  padding: 20px;
+  min-width: 300px;
+  max-width: 500px;
+  width: 90%;
+}
+
+.ex-dialog h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  color: var(--text-normal);
+  text-align: center;
+}
+
+.ex-dialog label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.ex-dialog textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 15px;
+}
+
+.ex-dialog textarea:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px rgba(102, 153, 255, 0.2);
+}
+
+.ex-dialog .ex-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.ex-dialog button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.ex-dialog button.ex-dialog-cancel {
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.ex-dialog button.ex-dialog-cancel:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.ex-dialog button.ex-dialog-confirm {
+  background-color: var(--interactive-accent);
+  color: white;
+}
+
+.ex-dialog button.ex-dialog-confirm:hover {
+  background-color: var(--interactive-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* 遮罩层 */
+.ex-dialog-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: calc(var(--layer-slides) - 3);
+}
+
+/* 加载状态 */
+.ex-outline-loading {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* 空状态 */
+.ex-outline-empty {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.ex-outline-empty::before {
+  content: "📝";
+  display: block;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* 操作提示 */
+.ex-outline-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 10px;
+  padding: 5px;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+}
+
+/* 层级指示器 */
+.ex-outline-level-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 8px;
+}
+
+.ex-outline-level-indicator::before {
+  content: "•";
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* 占位符样式 */
+.ex-outline-expand-placeholder {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  position: relative;
+  left: -13px;
+}
+
+/* 条目移动按钮容器 */
+.ex-outline-move-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: auto;
+  margin-right: 3px;
+  cursor: pointer;
+}
+
+/* 条目移动按钮 */
+.ex-outline-move-btn {
+  width: 20px;
+  height: 13px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.ex-outline-move-btn:first-child {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.ex-outline-move-btn:last-child {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  margin-top: -1px;
+}
+
+.ex-outline-move-btn:hover,
+.ex-outline-move-btn.touch-hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+  border-color: var(--interactive-accent);
+}
+
+/* 层级下拉选择框 */
+.ex-outline-level-select {
+  margin-left: 0;
+  padding: 3px 2px 3px 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 35px;
+  width: 35px;
+  height: 28px;
+  text-align: left;
+}
+
+.ex-outline-level-select:hover {
+  border-color: var(--interactive-accent);
+  background-color: var(--background-modifier-hover);
+}
+
+.ex-outline-level-select:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px rgba(102, 153, 255, 0.2);
+}
+
+/* 删除按钮样式 */
+.ex-outline-delete-btn {
+  margin-left: -3px;
+  padding: 4px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background-color: #ff7773;
+  color: var(--text-on-accent);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.ex-outline-delete-btn:hover,
+.ex-outline-delete-btn:active,
+.ex-outline-delete-btn.touch-hover {
+  background-color: #ff5252;
+  border-color: #ff5252;
+  transform: scale(1.1);
+}
+
+.ex-outline-delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* 表单字段样式 */
+.ex-dialog div > div {
+  margin-bottom: 15px;
+}
+
+.ex-dialog label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.ex-dialog input[type="text"],
+.ex-dialog input[type="number"],
+.ex-dialog select {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.ex-dialog input[type="text"]:focus,
+.ex-dialog input[type="number"]:focus,
+.ex-dialog select:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px rgba(102, 153, 255, 0.2);
+}
+
+.ex-dialog input[type="number"]::-webkit-inner-spin-button,
+.ex-dialog input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ex-dialog input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* 拖拽排序时的样式 */
+.ex-outline-drag-placeholder {
+  height: 36px;
+  background-color: var(--background-modifier-success);
+  border: 2px dashed var(--interactive-accent);
+  border-radius: 4px;
+  margin: 5px 0;
+  opacity: 0.6;
+}
+
+/* 右键菜单 */
+.ex-outline-context-menu {
+  position: fixed;
+  z-index: calc(var(--layer-slides) - 2);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  padding: 5px 0;
+  min-width: 150px;
+}
+
+.ex-outline-context-menu-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-normal);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ex-outline-context-menu-item:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.ex-outline-context-menu-item.disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ex-outline-context-menu-item.disabled:hover {
+  background-color: transparent;
+}
+
+/* 分隔线 */
+.ex-outline-context-menu-separator {
+  height: 1px;
+  background-color: var(--background-modifier-border);
+  margin: 5px 0;
+}
+
+/* 快捷键提示 */
+.ex-outline-context-menu-item .ex-outline-context-menu-shortcut {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 大纲操作工具栏 */
+.ex-outline-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  margin-bottom: 10px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ex-outline-toolbar-button {
+  padding: 6px 10px;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ex-outline-toolbar-button:hover {
+  background-color: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+.ex-outline-toolbar-button.active {
+  background-color: var(--interactive-accent);
+  color: white;
+  border-color: var(--interactive-accent);
+}
+
+.ex-outline-toolbar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+}
+
+.ex-outline-toolbar-button:disabled:hover {
+  background-color: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+}
+
+/* 搜索框 */
+.ex-outline-search {
+  margin-bottom: 2px;
+}
+
+.ex-outline-search input {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.ex-outline-search input:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px rgba(102, 153, 255, 0.2);
+}
+
+.ex-outline-search input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 状态提示 */
+.ex-outline-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 10px;
+  padding: 5px;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+}
+
+/* 错误提示 */
+.ex-outline-error {
+  background-color: rgba(255, 82, 82, 0.1);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 4px;
+  padding: 10px;
+  color: var(--text-error);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.ex-outline-error::before {
+  content: "⚠️";
+  margin-right: 8px;
+}
+
+/* 成功提示 */
+.ex-outline-success {
+  background-color: rgba(102, 187, 106, 0.1);
+  border: 1px solid rgba(102, 187, 106, 0.3);
+  border-radius: 4px;
+  padding: 10px;
+  color: var(--text-success);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.ex-outline-success::before {
+  content: "✅";
+  margin-right: 8px;
+}
+
+/* 批量添加模式 */
+.ex-outline-batch-mode {
+  background-color: rgba(102, 153, 255, 0.1);
+  border: 1px solid rgba(102, 153, 255, 0.3);
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+.ex-outline-batch-mode h4 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: var(--text-normal);
+}
+
+.ex-outline-batch-mode p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  #ex-outline-panel {
+    min-width: 250px;
+    max-width: 90vw;
+    max-height: 80vh;
+  }
+  
+  #excalidraw-outline-floating-button {
+    width: 50px;
+    height: 50px;
+    font-size: 14px;
+  }
+  
+  #excalidraw-outline-drag-button {
+    width: 25px;
+    height: 25px;
+    right: -12.5px;
+  }
+  
+  .ex-outline-item {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+
+/* 深色模式优化 */
+/* 大纲条目：深色模式改用低透明度白色叠加，避免出现浅色底块 */
+.theme-dark #ex-outline-panel {
+  --ex-outline-item-bg-odd: rgba(255, 255, 255, 0.05);
+  --ex-outline-item-bg-even: rgba(255, 255, 255, 0.02);
+  --ex-outline-item-bg-odd-hover: rgba(255, 255, 255, 0.11);
+  --ex-outline-item-bg-even-hover: rgba(255, 255, 255, 0.08);
+  --ex-outline-header-bg: rgba(255, 255, 255, 0.04);
+}
+
+.theme-dark .ex-dialog {
+  background-color: var(--background-primary);
+  border-color: var(--background-modifier-border);
+}
+
+.theme-dark .ex-dialog textarea {
+  background-color: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+/* 浅色模式优化 */
+.theme-light .ex-dialog {
+  background-color: var(--background-primary);
+  border-color: var(--background-modifier-border);
+}
+
+/* 动画效果 */
+.ex-outline-item {
+  animation: exOutlineItemFadeIn 0.3s ease-out;
+}
+
+@keyframes exOutlineItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滚动动画 */
+#outline-content-container {
+  scroll-behavior: smooth;
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .ex-outline-item {
+    border: 1px solid var(--background-modifier-border);
+  }
+  
+  .ex-outline-item:hover {
+    border-color: var(--interactive-accent);
+  }
+}

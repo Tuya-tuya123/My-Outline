@@ -1,0 +1,10 @@
+{
+"id": "my-outline",
+"name": "A_My Outline",
+"version": "1.0.3",
+"minAppVersion": "0.15.0",
+"description": "简介：为 Excalidraw 画布、Markdown 文档提供大纲查看与管理功能，支持快捷键呼出悬浮面板，并可对大纲进行排序与层级管理。",
+"author": "Tuya-tuya",
+"authorUrl": "https://gitee.com/wmedicinek/obsidian/new/master/Plugins/excalidraw-outline-plugin",
+"isDesktopOnly": false
+}
