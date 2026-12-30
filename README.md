@@ -6,7 +6,7 @@
 ![图片描述](Attachment/kuaijiejianshezhi.jpg)
 
 ![图片描述](Attachment/Image2.png)
-
+![数据管理](Attachment/shujuguanli.jpg)
 ---
 # 二、数据管理
 - 可导入/导出大纲数据备份。
