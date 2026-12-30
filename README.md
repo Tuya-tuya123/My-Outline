@@ -5,7 +5,7 @@
 
 ![快捷键设置1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/kuaijiejianshezhi.jpg)
 
-![快捷键设置2](https://raw.github.com/Tuya-tuya123/My-Outline/main//Image2.png)
+![快捷键设置2](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/Image2.png)
 
 ---
 # 二、数据管理
@@ -29,3 +29,4 @@
 3. 悬浮按钮：
 	- 支持拖拽调整位置；
 	- 支持快捷键隐藏与显示。
+![使用演示](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/zhichimdwendang.gif)
