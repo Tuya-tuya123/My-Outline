@@ -29,4 +29,5 @@
 3. 悬浮按钮：
 	- 支持拖拽调整位置；
 	- 支持快捷键隐藏与显示。
-![使用演示](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/zhichimdwendang.gif)
+
+![使用演示](https://raw.githubusercontent.com/Tuya-tuya123/My-Outline/main/Attachment/zhichimdwendang.gif)
