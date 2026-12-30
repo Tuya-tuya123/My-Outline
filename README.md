@@ -8,6 +8,8 @@
 ![图片描述](Attachment/Image2.png)
 
 ![数据管理](Attachment/shujuguanli.jpg)
+
+![数据管理](https://raw.githubusercontent.com/Tuya-tuya123/My-Outline/main/Attachment/shujuguanli.jpg)
 ---
 # 二、数据管理
 - 可导入/导出大纲数据备份。
