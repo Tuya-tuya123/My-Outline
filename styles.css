@@ -94,7 +94,9 @@
 .ex-outline-search input {
   flex: 1;
   min-width: 0;
-  padding: 8px 12px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
   background-color: var(--background-secondary);
   border: 1px solid var(--background-modifier-border);
   border-radius: 4px;
@@ -103,23 +105,59 @@
   transition: all 0.2s ease;
 }
 
-/* 搜索范围下拉菜单 */
+/* 搜索范围触发器：高度与输入框一致，避免移动端被系统控件样式拉高 */
 .ex-outline-search-scope {
   flex: 0 0 auto;
-  padding: 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 8px;
   background-color: var(--background-secondary);
   border: 1px solid var(--background-modifier-border);
   border-radius: 4px;
   color: var(--text-normal);
   font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
+  user-select: none;
   transition: all 0.2s ease;
+}
+
+/* 触发器右侧的下拉箭头 */
+.ex-outline-search-scope::after {
+  content: '▾';
+  font-size: 10px;
+  opacity: 0.7;
 }
 
 .ex-outline-search-scope:hover,
 .ex-outline-search-scope:focus {
   outline: none;
   border-color: var(--interactive-accent);
+}
+
+/* 搜索范围菜单：与触发器同宽
+   用双类名提高优先级，覆盖后面 .ex-outline-context-menu 的 min-width: 150px */
+.ex-outline-context-menu.ex-outline-scope-menu {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 0;
+}
+
+.ex-outline-context-menu.ex-outline-scope-menu .ex-outline-context-menu-item {
+  padding: 6px 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 当前生效的搜索范围 */
+.ex-outline-context-menu.ex-outline-scope-menu .ex-outline-context-menu-item.is-active {
+  color: var(--text-accent);
+  font-weight: 600;
 }
 
 /* 面板内容容器 */
@@ -1051,7 +1089,9 @@
 .ex-outline-search input {
   flex: 1;
   min-width: 0;
-  padding: 8px 12px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
   background-color: var(--background-secondary);
   border: 1px solid var(--background-modifier-border);
   border-radius: 4px;

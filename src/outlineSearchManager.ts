@@ -36,16 +36,19 @@ export class OutlineSearchManager {
     private static plugin: ExcalidrawOutlinePlugin;
     // 当前搜索关键字，面板内容重建后用于恢复过滤结果
     private static searchTerm = '';
+    // 搜索范围菜单，用于点击外部时关闭
+    private static scopeMenu: HTMLElement | null = null;
 
     static init(app: App, plugin: ExcalidrawOutlinePlugin) {
         OutlineSearchManager.app = app;
         OutlineSearchManager.plugin = plugin;
     }
 
-    // 创建搜索栏：输入框与搜索范围下拉菜单同一行
+    // 创建搜索栏：输入框与搜索范围触发器同一行
     static createSearchBar(): HTMLElement {
         // 每次打开面板都从空关键字开始，搜索范围沿用上次选择
         OutlineSearchManager.searchTerm = '';
+        OutlineSearchManager.closeScopeMenu();
 
         const container = document.createElement('div');
         container.className = 'ex-outline-search';
@@ -58,20 +61,89 @@ export class OutlineSearchManager {
         });
         container.appendChild(searchInput);
 
-        // 搜索范围下拉菜单
-        const scopeSelect = document.createElement('select');
-        scopeSelect.className = 'ex-outline-search-scope';
-        scopeSelect.innerHTML = `
-            <option value="current">当前文件</option>
-            <option value="all">全部文件</option>
-        `;
-        scopeSelect.value = OutlineSearchManager.getScope();
-        scopeSelect.addEventListener('change', () => {
-            OutlineSearchManager.setScope(scopeSelect.value as OutlineSearchScope);
+        // 搜索范围触发器
+        // 这里不用原生 select：移动端 select 的字号与高度会被系统样式放大，弹出选项菜单的宽度也不受控
+        const scopeTrigger = document.createElement('div');
+        scopeTrigger.className = 'ex-outline-search-scope';
+        scopeTrigger.setText(OutlineSearchManager.getScopeLabel());
+        scopeTrigger.addEventListener('click', (e) => {
+            // 阻止冒泡，避免与关闭菜单的全局点击互相干扰
+            e.stopPropagation();
+            OutlineSearchManager.toggleScopeMenu(scopeTrigger);
         });
-        container.appendChild(scopeSelect);
+        container.appendChild(scopeTrigger);
 
         return container;
+    }
+
+    // 当前搜索范围的显示文本
+    private static getScopeLabel(): string {
+        return OutlineSearchManager.getScope() === 'all' ? '全部文件' : '当前文件';
+    }
+
+    // 打开/关闭搜索范围菜单
+    private static toggleScopeMenu(trigger: HTMLElement) {
+        // 已打开时再次点击则关闭
+        if (OutlineSearchManager.scopeMenu) {
+            OutlineSearchManager.closeScopeMenu();
+            return;
+        }
+
+        const menu = document.createElement('div');
+        // 复用大纲右键菜单的样式，避免重复定义
+        menu.className = 'ex-outline-context-menu ex-outline-scope-menu';
+
+        (['current', 'all'] as OutlineSearchScope[]).forEach((scope) => {
+            const item = document.createElement('div');
+            item.className = 'ex-outline-context-menu-item';
+            item.setText(scope === 'all' ? '全部文件' : '当前文件');
+
+            if (scope === OutlineSearchManager.getScope()) {
+                item.classList.add('is-active');
+            }
+
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                OutlineSearchManager.setScope(scope);
+                trigger.setText(OutlineSearchManager.getScopeLabel());
+                OutlineSearchManager.closeScopeMenu();
+            });
+
+            menu.appendChild(item);
+        });
+
+        document.body.appendChild(menu);
+        OutlineSearchManager.scopeMenu = menu;
+
+        // 与触发器严格同宽（使用含小数像素的宽度），并定位到触发器正下方
+        const rect = trigger.getBoundingClientRect();
+        menu.style.width = `${rect.width}px`;
+        menu.style.minWidth = '0';
+        menu.style.left = `${rect.left}px`;
+        menu.style.top = `${rect.bottom + 4}px`;
+
+        // 延迟注册全局点击，避免本次点击立即把菜单关掉
+        window.setTimeout(() => {
+            // 菜单可能期间已被关闭，避免留下无效监听
+            if (OutlineSearchManager.scopeMenu === menu) {
+                document.addEventListener('click', OutlineSearchManager.handleDocumentClick);
+            }
+        }, 50);
+    }
+
+    // 关闭搜索范围菜单
+    private static closeScopeMenu() {
+        document.removeEventListener('click', OutlineSearchManager.handleDocumentClick);
+
+        if (!OutlineSearchManager.scopeMenu) return;
+
+        OutlineSearchManager.scopeMenu.remove();
+        OutlineSearchManager.scopeMenu = null;
+    }
+
+    // 点击菜单外部时关闭
+    private static handleDocumentClick() {
+        OutlineSearchManager.closeScopeMenu();
     }
 
     // 获取当前搜索范围
