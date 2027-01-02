@@ -19,6 +19,8 @@ import { OutlineItemManager } from './src/outlineItemManager';
 // 导入MarkdownOutlineManager模块
 import { MarkdownOutlineManager } from './src/markdownOutlineManager';
 import { TooltipManager } from './src/tooltipManager';
+// 导入OutlineSearchManager模块
+import { OutlineSearchManager } from './src/outlineSearchManager';
 
 // 插件设置接口
 interface ExcalidrawOutlineSettings {
@@ -64,6 +66,8 @@ interface ExcalidrawOutlineSettings {
     topButtonHotkey: string; // 上半部分按钮快捷键
     bottomButtonHotkey: string; // 下半部分按钮快捷键
     toggleButtonVisibilityHotkey: string; // 切换悬浮按钮显示/隐藏的快捷键
+    // 大纲搜索范围：current 仅当前文件 / all 全部文件
+    outlineSearchScope: 'current' | 'all';
 }
 
 // 默认设置
@@ -85,7 +89,8 @@ const DEFAULT_SETTINGS: ExcalidrawOutlineSettings = {
     isFloatingButtonVisible: true,
     topButtonHotkey: 'Alt+S', // 上半部分按钮默认快捷键Alt+S
     bottomButtonHotkey: 'Alt+A', // 下半部分按钮默认快捷键Alt+A
-    toggleButtonVisibilityHotkey: 'Alt+D' // 悬浮按钮隐藏/显示默认快捷键Alt+D
+    toggleButtonVisibilityHotkey: 'Alt+D', // 悬浮按钮隐藏/显示默认快捷键Alt+D
+    outlineSearchScope: 'current' // 默认只搜索当前文件
 };
 
 export default class ExcalidrawOutlinePlugin extends Plugin {
@@ -127,6 +132,9 @@ export default class ExcalidrawOutlinePlugin extends Plugin {
             
             // 初始化OutlineItemManager
             OutlineItemManager.init(this.app, this);
+            
+            // 初始化OutlineSearchManager
+            OutlineSearchManager.init(this.app, this);
             
             // 数据迁移
             await DataManager.migrateData();

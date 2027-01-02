@@ -3,6 +3,7 @@ import { TreeManager } from './treeManager';
 import { DataManager } from './dataManager';
 import { OutlineItemManager } from './outlineItemManager';
 import { MarkdownOutlineManager } from './markdownOutlineManager';
+import { OutlineSearchManager } from './outlineSearchManager';
 import { TooltipManager } from './tooltipManager';
 import type ExcalidrawOutlinePlugin from '../main';
 
@@ -181,16 +182,8 @@ export class OutlinePanelManager {
         
         // 移除原来的展开/折叠按钮，只保留其他工具栏元素
         
-        // 创建搜索框
-        const searchContainer = document.createElement('div');
-        searchContainer.className = 'ex-outline-search';
-        const searchInput = document.createElement('input');
-        searchInput.placeholder = '搜索大纲条目...';
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = (e.target as HTMLInputElement).value;
-            OutlinePanelManager.filterOutlineItems(searchTerm);
-        });
-        searchContainer.appendChild(searchInput);
+        // 创建搜索栏（输入框 + 搜索范围下拉菜单），由搜索模块统一管理
+        const searchContainer = OutlineSearchManager.createSearchBar();
         
         // 创建面板内容区域
         const contentContainer = document.createElement('div');
@@ -685,6 +678,8 @@ export class OutlinePanelManager {
                     </div>
                 `;
             }
+            // 恢复搜索状态（全部文件搜索时替换为搜索结果）
+            OutlineSearchManager.reapply();
             OutlinePanelManager.restoreScrollPosition(previousScrollTop);
             return;
         }
@@ -741,6 +736,9 @@ export class OutlinePanelManager {
             // 标记事件监听器已添加
             outlineListElement.dataset.dragEventsAdded = 'true';
         }
+        
+        // 恢复搜索状态（全部文件搜索时替换为搜索结果）
+        OutlineSearchManager.reapply();
         
         // 恢复刷新前的滚动位置
         OutlinePanelManager.restoreScrollPosition(previousScrollTop);

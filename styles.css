@@ -81,15 +81,19 @@
   gap: 4px;
 }
 
-/* 搜索容器 */
+/* 搜索容器：输入框与搜索范围下拉菜单同一行 */
 .ex-outline-search {
   margin: 1px 10px 1px 10px;
   width: calc(100% - 20px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* 搜索输入框 */
+/* 搜索输入框：缩短宽度，为右侧下拉菜单留出空间 */
 .ex-outline-search input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 8px 12px;
   background-color: var(--background-secondary);
   border: 1px solid var(--background-modifier-border);
@@ -97,6 +101,25 @@
   color: var(--text-normal);
   font-size: 14px;
   transition: all 0.2s ease;
+}
+
+/* 搜索范围下拉菜单 */
+.ex-outline-search-scope {
+  flex: 0 0 auto;
+  padding: 8px 6px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ex-outline-search-scope:hover,
+.ex-outline-search-scope:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
 }
 
 /* 面板内容容器 */
@@ -900,11 +923,13 @@
 .ex-dialog input[type="number"]::-webkit-inner-spin-button,
 .ex-dialog input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
 .ex-dialog input[type="number"] {
-  -moz-appearance: textfield;
+  /* 使用标准属性代替已废弃的 -moz-appearance，隐藏数字输入框的上下箭头 */
+  appearance: textfield;
 }
 
 /* 拖拽排序时的样式 */
@@ -1024,7 +1049,8 @@
 }
 
 .ex-outline-search input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 8px 12px;
   background-color: var(--background-secondary);
   border: 1px solid var(--background-modifier-border);
@@ -1042,6 +1068,19 @@
 
 .ex-outline-search input::placeholder {
   color: var(--text-muted);
+}
+
+/* 跨文件搜索结果中的所属文件名 */
+.ex-outline-item-file {
+  flex: 0 1 auto;
+  max-width: 45%;
+  margin-left: auto;
+  padding-right: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 状态提示 */

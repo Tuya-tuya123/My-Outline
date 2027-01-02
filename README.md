@@ -2,7 +2,6 @@
 1. 打开/关闭大纲面板：默认Alt + S；
 2. 添加大纲条目：默认Alt + A；
 3. 显示/隐藏悬浮按钮：默认Alt +Ｄ。
-
 ![快捷键设置1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/kuaijiejianshezhi.jpg)
 
 ![快捷键设置2](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/Image2.png)
@@ -10,7 +9,6 @@
 ---
 # 二、数据管理
 - 可导入/导出大纲数据备份。
-
 ![数据管理1](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/shujuguanli.jpg)
 
 ![数据管理2](https://raw.github.com/Tuya-tuya123/My-Outline/main/Attachment/Image2.png)
@@ -24,10 +22,8 @@
 	- 在大纲面板中，**单击** 大纲条目可在视图中聚焦到对应元素。
 	- 在大纲面板中，可拖拽大纲条目调整排序。
 2. 活动标签页为Markdown 文档时：
-	- 插件自动读取文档标题生成大纲；
-	- 大纲面板支持调整排序（标题块及其正文整体移动）。
+    - 插件自动读取文档标题生成大纲；
+    - 大纲面板支持调整排序（标题块及其正文整体移动）。
 3. 悬浮按钮：
-	- 支持拖拽调整位置；
-	- 支持快捷键隐藏与显示。
-
-![使用演示](https://raw.githubusercontent.com/Tuya-tuya123/My-Outline/main/Attachment/zhichimdwendang.gif)
+    - 支持拖拽调整位置；
+    - 支持快捷键隐藏与显示。
